@@ -72,11 +72,28 @@ $ flake8 ./
 
 
 # Testing 
+## Simple
 This project uses pytest and, once the virtual environment is invoked and the working directory made to be the directory containing 'manage.py', the tests can be run as follows.
 
 ```default
 $ pytests
 ```
+
+## See results in browser
+
+```default
+$ pytest --html=pytest_report.html --self-contained-html
+```
+
+and 
+
+```default
+$ python3 -m http.server 8001
+```
+
+to start a local server and then visit http://127.0.0.1:8001/pytest_report.html?sort=result in a web browser to see results.
+
+
 
 ## Standardised Errors
 This project uses [drf-standardized-errors](https://github.com/ghazi-git/drf-standardized-errors) to approach the [RFC-7807](https://www.rfc-editor.org/rfc/rfc7807) standard for standardised errors.
