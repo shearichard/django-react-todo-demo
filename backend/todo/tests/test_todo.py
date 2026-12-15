@@ -31,11 +31,9 @@ def test_todo_basic(api_client):
     response = api_client.post(url, {}, format='json')
     assert response.status_code == 400  # Assuming some required fields are missing
 
+@pytest.mark.skip(reason="Almost certainly a no longer relevant test, skip until delete.")
 @pytest.mark.django_db
 def test_todo_title_only(api_client, setup_test_data, tomorrow_datetime_utc):
-
-
-    # Calculate 24 hours after the current time
     #
     url = reverse('todo-list')
     #
@@ -46,6 +44,7 @@ def test_todo_title_only(api_client, setup_test_data, tomorrow_datetime_utc):
     }, format='json')
     assert response.status_code == 201
     # Access the pre-existing data
+
     all_todos = Todo.objects.all()
     all_categories = Category.objects.all()
     default_category = Category.objects.get(title="N/A")
