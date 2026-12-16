@@ -9,6 +9,9 @@
 	{{ block.super }}
     <div class="container mt-5 flex-grow-1">
         <h2>Todos</h2>
+        {% if user.is_authenticated %}
+            <p>Logged in as : {{ user.username }} ({{ user.last_name }}, {{ user.first_name }})</p>
+        {% endif %}
         <hr />
         <table class="table table-responsive table-striped">
           <thead>
