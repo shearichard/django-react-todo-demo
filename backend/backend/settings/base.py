@@ -315,7 +315,7 @@ LOGGING = {
     'disable_existing_loggers': False,
     'formatters': {
         'verbose': {
-            'format': '%(levelname)s %(asctime)s [%(correlation_id)s] %(name)s %(message)s'
+            'format': '%(asctime)s %(levelname)s [%(correlation_id)s] %(name)s %(message)s'
         },
     },
     'filters': {
